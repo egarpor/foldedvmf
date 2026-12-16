@@ -780,9 +780,11 @@ for (mu in mus) {
 }
 invisible(dev.off())
 
-# Compressed copy: JPEG at 300 dpi and quality 85, on white as JPEG has no
-# transparency (about 0.8 MB against 4.3 MB).
+# Compressed copies at 300 dpi. PNG, which keeps the transparent background,
+# and JPEG at quality 85 (about 0.8 MB against 4.3 MB).
 img <- magick::image_read(path = "../img/modes.png")
+magick::image_write(image = magick::image_scale(image = img, geometry = "50%"),
+                    path = "../img/modes-300dpi.png", format = "png")
 img <- magick::image_background(image = img, color = "white")
 magick::image_write(image = magick::image_scale(image = img, geometry = "50%"),
                     path = "../img/modes.jpg", format = "jpeg", quality = 85)
